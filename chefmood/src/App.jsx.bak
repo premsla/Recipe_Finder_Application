@@ -1,0 +1,88 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useState } from 'react';
+import LandingPage from './components/LandingPage';
+import RecipePage from './components/RecipePage';
+import { FiClock, FiRefreshCw, FiArrowLeft } from 'react-icons/fi';
+import './index.css';
+
+function App() {
+  const [view, setView] = useState('landing'); // 'landing' or 'recipe'
+  const [ingredients, setIngredients] = useState('');
+  const [selectedMood, setSelectedMood] = useState('');
+  const [selectedTaste, setSelectedTaste] = useState('');
+  const [selectedTime, setSelectedTime] = useState('');
+  
+  // Mock recipe data - replace with API call
+  const [recipe, setRecipe] = useState({
+    name: 'Spicy Pasta Arrabbiata',
+    time: '25 minutes',
+    ingredients: [
+      '200g pasta',
+      '2 tbsp olive oil',
+      '2 garlic cloves, minced',
+      '1/2 tsp red pepper flakes',
+      '400g canned tomatoes',
+      'Salt to taste',
+      'Fresh basil leaves for garnish'
+    ],
+    instructions: [
+      'Cook pasta according to package instructions.',
+      'Heat olive oil in a pan over medium heat.',
+      'Add garlic and red pepper flakes, sauté for 1 minute.',
+      'Add canned tomatoes, breaking them up with a spoon.',
+      'Simmer for 10-15 minutes until sauce thickens.',
+      'Season with salt to taste.',
+      'Drain pasta and mix with the sauce.',
+      'Garnish with fresh basil leaves before serving.'
+    ],
+    image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81111?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGFzdGElMjBhcnJhYmJpYXRhfGVufDB8fDB8fHww'
+  });
+
+  const moods = [
+    { id: 'tired', emoji: '😴', label: 'Tired' },
+    { id: 'happy', emoji: '😊', label: 'Happy' },
+    { id: 'romantic', emoji: '💝', label: 'Romantic' },
+    { id: 'adventurous', emoji: '🌶️', label: 'Adventurous' }
+  ];
+
+  const tastes = [
+    { id: 'spicy', emoji: '🌶️', label: 'Spicy' },
+    { id: 'sweet', emoji: '🍬', label: 'Sweet' },
+    { id: 'savory', emoji: '🍖', label: 'Savory' },
+    { id: 'tangy', emoji: '🍋', label: 'Tangy' }
+  ];
+
+  const times = [
+    { id: '10', emoji: '⏱️', label: '10 min' },
+    { id: '30', emoji: '🍲', label: '30 min' },
+    { id: '60', emoji: '🍛', label: '1 hour' }
+  ];
+
+  const handleGenerateRecipe = () => {
+    // In a real app, this would call an API
+    setView('recipe');
+  };
+
+  const [favorites, setFavorites] = useState(() => {
+    // Initialize favorites from localStorage
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('favoriteRecipes');
+      return saved ? JSON.parse(saved) : [];
+    }
+    return [];
+  });
+
+  return (
+    <Router>
+      <div className="min-h-screen bg-gray-50">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/recipe" element={<RecipePage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    </Router>
+  )
+}
+
+export default App
